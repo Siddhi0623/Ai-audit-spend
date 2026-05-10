@@ -54,7 +54,7 @@ Build the report page with the full savings breakdown UI. Add lead capture form 
 
 ---
 
-## Day 4 — 2026-05-08
+## Day 3 — 2026-05-08
 
 **Hours worked:** 7
 
@@ -72,7 +72,7 @@ Set up GitHub Actions CI, write all required documentation files, run Lighthouse
 
 ---
 
-## Day 5 — 2026-05-09
+## Day 4 — 2026-05-09
 
 **Hours worked:** 5
 
@@ -90,7 +90,7 @@ Final polish pass: Lighthouse audit, fix any a11y issues, screenshot documentati
 
 ---
 
-## Day 6 — 2026-05-09
+## Day 4 — 2026-05-09
 
 **Hours worked:** 4
 
@@ -108,7 +108,7 @@ Final review, cleanup of any dead code, submit.
 
 ---
 
-## Day 7 — 2026-05-10
+## Day 5 — 2026-05-10
 
 **Hours worked:** 3
 
