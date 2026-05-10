@@ -1,5 +1,5 @@
-import { ToolEntry, ToolAuditResult, Recommendation, AuditResult, ToolName } from '@/types';
-import { PRICING, getToolDisplayName } from './pricing-data';
+import { ToolEntry, ToolAuditResult, Recommendation, AuditResult } from '@/types';
+import { PRICING } from './pricing-data';
 import { nanoid } from 'nanoid';
 
 // ─── Core audit logic ───────────────────────────────────────────────────────
@@ -299,7 +299,7 @@ function auditAnthropicAPI(entry: ToolEntry): Recommendation {
 }
 
 function auditOpenAIAPI(entry: ToolEntry): Recommendation {
-  const { plan, monthlySpend } = entry;
+  const { monthlySpend } = entry;
 
   // High spend — model optimization and credits
   if (monthlySpend > 500) {
@@ -336,7 +336,7 @@ function auditOpenAIAPI(entry: ToolEntry): Recommendation {
 }
 
 function auditGemini(entry: ToolEntry): Recommendation {
-  const { plan, monthlySpend, seats, teamSize } = entry;
+  const { plan, monthlySpend, seats } = entry;
   const pricing = PRICING['gemini'].plans;
 
   // Workspace + AI for non-Workspace users

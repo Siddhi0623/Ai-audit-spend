@@ -28,7 +28,8 @@ export async function GET(
     }
 
     // Strip private fields from public response
-    const { email: _email, ...publicData } = data;
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    const { email, ...publicData } = data;
     return NextResponse.json(publicData);
   } catch (err) {
     console.error('Report fetch failed:', err);

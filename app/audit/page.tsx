@@ -3,7 +3,8 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { ToolEntry, ToolName, UseCase } from '@/types';
+import { ToolEntry, UseCase } from '@/types';
+import type { ToolName } from '@/types';
 import { PRICING } from '@/lib/pricing-data';
 
 const TOOL_OPTIONS: { value: ToolName; label: string }[] = [
@@ -38,22 +39,19 @@ const STORAGE_KEY = 'ai-audit-form-v1';
 
 export default function AuditPage() {
   const router = useRouter();
-  const [tools, setTools] = useState<ToolEntry[]>([{ ...EMPTY_TOOL }]);
+  const [tools, setTools] = useState<ToolEntry[]>(() => {
+    if (typeof window === 'undefined') return [{ ...EMPTY_TOOL }];
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      }
+    } catch { /* ignore */ }
+    return [{ ...EMPTY_TOOL }];
+  });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
-
-  // Persist form across reloads
-  useEffect(() => {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) {
-      try {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length > 0) setTools(parsed);
-      } catch {
-        // ignore parse errors
-      }
-    }
-  }, []);
 
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(tools));

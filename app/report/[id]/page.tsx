@@ -25,12 +25,21 @@ const RECOMMENDATION_LABELS: Record<string, { label: string; color: string }> = 
   efficient: { label: 'Efficient ✓', color: 'text-green-700 dark:text-green-300 bg-green-100 dark:bg-green-900' },
 };
 
+function getSessionAudit(id: string): AuditResult | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const cached = sessionStorage.getItem(`audit-result-${id}`);
+    if (cached) return JSON.parse(cached) as AuditResult;
+  } catch { /* ignore */ }
+  return null;
+}
+
 export default function ReportPage() {
   const params = useParams();
   const id = params.id as string;
 
-  const [audit, setAudit] = useState<AuditResult | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [audit, setAudit] = useState<AuditResult | null>(() => getSessionAudit(id));
+  const [loading, setLoading] = useState<boolean>(() => getSessionAudit(id) === null);
   const [error, setError] = useState<string | null>(null);
   const [leadSubmitted, setLeadSubmitted] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -44,21 +53,10 @@ export default function ReportPage() {
   const [leadError, setLeadError] = useState<string | null>(null);
 
   useEffect(() => {
-    // Try session storage first (just came from audit form)
-    const sessionKey = `audit-result-${id}`;
-    const cached = sessionStorage.getItem(sessionKey);
+    // If already loaded from sessionStorage, skip API fetch
+    if (audit) return;
 
-    if (cached) {
-      try {
-        setAudit(JSON.parse(cached));
-        setLoading(false);
-        return;
-      } catch {
-        // fall through to API fetch
-      }
-    }
-
-    // Fetch from API
+    // Fetch from API (shared link — no session cache)
     fetch(`/api/report/${id}`)
       .then((r) => {
         if (!r.ok) throw new Error('Report not found');
@@ -81,7 +79,8 @@ export default function ReportPage() {
       })
       .catch((e) => setError(e.message))
       .finally(() => setLoading(false));
-  }, [id]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [id]); // audit intentionally excluded — only fetch once per id
 
   // Store audit result from API response
   useEffect(() => {
