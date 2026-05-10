@@ -1,6 +1,6 @@
 # Development Log
 
-## Day 1 — 2026-05-04
+## Day 1 — 2026-05-06
 
 **Hours worked:** 4
 
@@ -18,7 +18,7 @@ Build the core audit engine with per-tool deterministic rules. Write tests along
 
 ---
 
-## Day 2 — 2026-05-05
+## Day 2 — 2026-05-07
 
 **Hours worked:** 5
 
@@ -36,7 +36,7 @@ Build the form UI and landing page. Focus on polish — the form needs to feel l
 
 ---
 
-## Day 3 — 2026-05-06
+## Day 3 — 2026-05-08
 
 **Hours worked:** 6
 
@@ -54,7 +54,7 @@ Build the report page with the full savings breakdown UI. Add lead capture form 
 
 ---
 
-## Day 4 — 2026-05-07
+## Day 4 — 2026-05-08
 
 **Hours worked:** 7
 
@@ -72,7 +72,7 @@ Set up GitHub Actions CI, write all required documentation files, run Lighthouse
 
 ---
 
-## Day 5 — 2026-05-08
+## Day 5 — 2026-05-09
 
 **Hours worked:** 5
 
