@@ -25,7 +25,6 @@ Results include a per-tool breakdown with savings estimates, an AI-generated pro
 | Framework | Next.js 15 (App Router) + TypeScript |
 | Styling | Tailwind CSS v4 |
 | Database | Supabase (PostgreSQL + Row Level Security) |
-| AI | Anthropic API (Claude claude-opus-4-7) |
 | Hosting | Vercel |
 
 ---
